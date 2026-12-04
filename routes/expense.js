@@ -126,7 +126,7 @@ router.get("/add-expenditure", isLoggedIn, (req, res) => {
 // POST route to add an expenditure for the logged-in user
 router.post("/add-expenditure", isLoggedIn, async (req, res) => {
     const { description, amount, icon } = req.body;
-    const customIcon = req.body.customIcon.trim();
+    const customIcon = (req.body.customIcon || "").trim();
     try {
         const amountValue = parseFloat(amount);
 
