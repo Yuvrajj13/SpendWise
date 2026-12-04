@@ -55,6 +55,11 @@ router.get("/verify-otp", (req, res)=>{
 router.post("/verify-otp", wrapAsync(async(req, res, next)=>{
     const{email, otp} = req.body;
 
+    if (typeof email !== "string" || typeof otp !== "string") {
+        req.flash("error", "Invalid input");
+        return res.redirect("/signup");
+    }
+
     //find otp in the database
     const otpRecord =  await OTP.findOne({email, otp});
 
