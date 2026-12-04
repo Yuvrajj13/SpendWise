@@ -5,7 +5,6 @@ const Expense = require("../models/expense.js");
 const passport = require("passport");
 const router = express.Router();
 const { savedUrl, isLoggedIn } = require("../middleware.js");
-const cron = require("node-cron")
 
 // Function to generate a random color in hex format
 function getRandomColor() {
@@ -16,26 +15,6 @@ function getRandomColor() {
     }
     return color;
 }
-cron.schedule('0 0 1 * *', async () => {
-    try {
-        const expenses = await Expense.find(); // Get all expenses
-        expenses.forEach(async (expense) => {
-            const healthAmount = expense.total * 0.2; // Calculate 20% of total
-            expense.expenditures.push({
-                description: "Health Expenditure",
-                amount: healthAmount,
-                icon: "fa-heart", // Example icon, you can change it
-                color: getRandomColor()
-            });
-            expense.total -= healthAmount; // Deduct from total
-            expense.lastUpdated = Date.now();
-            await expense.save();
-        });
-        console.log("Health expenditure has been allocated for the month.");
-    } catch (error) {
-        console.error("Error allocating health expenditure:", error);
-    }
-});
 
 // GET route to render the expense page with the current total and expenditures for the logged-in user
 router.get("/expense", isLoggedIn, async (req, res) => {
