@@ -11,7 +11,7 @@ const OTPschema = new mongoose.Schema({
     },
     createAt: {
         type: Date,
-        default: Date.now(),
+        default: Date.now,
         expires: 5 * 60 // OTP expires in 5 minutes
     }
 });
