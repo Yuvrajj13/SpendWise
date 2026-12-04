@@ -2,10 +2,6 @@
 
 SpendWise is a web-based expense tracking application that helps users manage their income, monitor daily expenditures, and keep track of their financial activity. It provides an interactive dashboard to view available balance and visualize spending patterns.
 
-## 🚀 Live Demo
-
-[Visit SpendWise](https://expense-tracker-2-28z4.onrender.com/home)
-
 ## ✨ Features
 
 - **User Authentication:** Register and log in securely using Passport.js.
@@ -136,10 +132,5 @@ Keep your `.env` file private. Never upload database credentials, email password
 - Improved mobile responsiveness.
 - Advanced financial analytics.
 
-## 🙌 Acknowledgements
-
-This project is adapted from the [Expense-Tracker repository](https://github.com/ayush462/Expense-Tracker). The project has been organized and presented under the SpendWise name.
-
----
 
 **SpendWise – Track Your Money, Manage Your Future.**
