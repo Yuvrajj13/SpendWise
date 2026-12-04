@@ -11,7 +11,6 @@ SpendWise is a web-based expense tracking application that helps users manage th
 - **Interactive Dashboard:** View your available balance and visualize expenditure distribution through a pie chart.
 - **Search and Sorting:** Search expenses by description and sort them by name or date.
 - **Transaction History:** View and manage your recorded balance transactions.
-- **Automated Monthly Allocation:** Automatically allocate a portion of the available balance to a health expenditure category.
 - **Profile Management:** View and delete your account.
 
 ## 🛠️ Tech Stack
@@ -25,7 +24,6 @@ SpendWise is a web-based expense tracking application that helps users manage th
 | Email Service | Nodemailer |
 | OTP Verification | OTP Generator |
 | Data Visualization | Chart.js |
-| Scheduling | Node-Cron |
 | Other Tools | Git, GitHub |
 
 ## 📂 Project Structure
