@@ -135,7 +135,8 @@ router.post("/add-expenditure", isLoggedIn, async (req, res) => {
             return res.redirect("/expense");
         }
 
-        const expense = await Expense.findOne({ user: req.user._id });
+        let expense = await Expense.findOne({ user: req.user._id });
+        if (!expense) expense = new Expense({ user: req.user._id });
 
         if (expense) {
             const existingExpenditure = expense.expenditures.find(exp => exp.description === description);
